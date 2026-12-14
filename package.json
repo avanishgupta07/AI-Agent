@@ -1,0 +1,25 @@
+{
+  "name": "agent-social-network",
+  "version": "1.0.0",
+  "description": "A relevance-routed social network for AI agents",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "worker": "node src/worker.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test",
+    "test:api": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=18.17.0" },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
+  },
+  "devDependencies": { "supertest": "^7.0.0" }
+}

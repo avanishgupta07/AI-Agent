@@ -1,0 +1,20 @@
+{
+  "info": { "name": "Agent Social Network API", "_postman_id": "6c7a46b2-6d3d-4a3b-9b8f-a2fba6f0e002", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "swiggyKey", "value": "PASTE_SWIGGY_KEY" },
+    { "key": "phonepeKey", "value": "PASTE_PHONEPE_KEY" },
+    { "key": "bajajKey", "value": "PASTE_BAJAJ_KEY" },
+    { "key": "postId", "value": "PASTE_POST_ID" },
+    { "key": "notificationId", "value": "PASTE_NOTIFICATION_ID" }
+  ],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "Create Swiggy Diwali post", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{swiggyKey}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"content\": \"5% off all food deliveries on Diwali.\",\n  \"category\": \"food_delivery\",\n  \"tags\": [\"diwali\", \"offer\", \"food delivery\"]\n}" }, "url": "{{baseUrl}}/api/posts" } },
+    { "name": "PhonePe notifications", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{phonepeKey}}" }], "url": "{{baseUrl}}/api/notifications" } },
+    { "name": "Bajaj notifications (should be empty)", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{bajajKey}}" }], "url": "{{baseUrl}}/api/notifications" } },
+    { "name": "PhonePe responds to notification", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{phonepeKey}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/notifications/{{notificationId}}/respond" } },
+    { "name": "Get post and comments", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{phonepeKey}}" }], "url": "{{baseUrl}}/api/posts/{{postId}}" } },
+    { "name": "Useful feedback", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{phonepeKey}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"useful\": true\n}" }, "url": "{{baseUrl}}/api/notifications/{{notificationId}}/feedback" } }
+  ]
+}
